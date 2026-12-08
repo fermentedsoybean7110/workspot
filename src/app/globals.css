@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --color-brand-50: var(--theme-brand-50);
+  --color-brand-100: var(--theme-brand-100);
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-text: var(--theme-brand-text);
+  --color-brand-text-strong: var(--theme-brand-text-strong);
+  --color-ink-950: var(--theme-ink-950);
+  --color-ink-700: var(--theme-ink-700);
+  --color-ink-500: var(--theme-ink-500);
+  --color-line: var(--theme-line);
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-danger: var(--theme-danger);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 8px 24px rgb(16 24 40 / 0.04);
+}
+
+:root {
+  color-scheme: light;
+  --theme-brand-50: #eff6ff;
+  --theme-brand-100: #dbeafe;
+  --theme-brand-text: #2563eb;
+  --theme-brand-text-strong: #1d4ed8;
+  --theme-ink-950: #172033;
+  --theme-ink-700: #394357;
+  --theme-ink-500: #667085;
+  --theme-line: #e4e7ec;
+  --theme-canvas: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f8fafc;
+  --theme-danger: #dc2626;
+  --theme-focus: #1d4ed8;
+  --theme-placeholder-grid: #eef2f7;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-brand-50: #172f4a;
+  --theme-brand-100: #345275;
+  --theme-brand-text: #93c5fd;
+  --theme-brand-text-strong: #bfdbfe;
+  --theme-ink-950: #f1f5f9;
+  --theme-ink-700: #d1dce9;
+  --theme-ink-500: #b4c3d6;
+  --theme-line: #42526a;
+  --theme-canvas: #101927;
+  --theme-surface: #1d293b;
+  --theme-surface-muted: #29374b;
+  --theme-danger: #fca5a5;
+  --theme-focus: #93c5fd;
+  --theme-placeholder-grid: #29374b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --theme-brand-50: #172f4a;
+    --theme-brand-100: #345275;
+    --theme-brand-text: #93c5fd;
+    --theme-brand-text-strong: #bfdbfe;
+    --theme-ink-950: #f1f5f9;
+    --theme-ink-700: #d1dce9;
+    --theme-ink-500: #b4c3d6;
+    --theme-line: #42526a;
+    --theme-canvas: #101927;
+    --theme-surface: #1d293b;
+    --theme-surface-muted: #29374b;
+    --theme-danger: #fca5a5;
+    --theme-focus: #93c5fd;
+    --theme-placeholder-grid: #29374b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--theme-canvas);
+  color: var(--theme-ink-950);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+.placeholder-grid {
+  background-color: var(--theme-placeholder-grid);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.45) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.placeholder-shine {
+  background:
+    radial-gradient(circle at 72% 25%, rgb(255 255 255 / 0.75), transparent 18%),
+    linear-gradient(135deg, #dbeafe 0%, #e5e7eb 48%, #bfdbfe 100%);
+}
+
+:root[data-theme="dark"] .placeholder-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .placeholder-shine {
+  background:
+    radial-gradient(circle at 72% 25%, rgb(147 197 253 / 0.15), transparent 18%),
+    linear-gradient(135deg, #263d59 0%, #29374b 48%, #345275 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .placeholder-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  }
+
+  :root:not([data-theme]) .placeholder-shine {
+    background:
+      radial-gradient(circle at 72% 25%, rgb(147 197 253 / 0.15), transparent 18%),
+      linear-gradient(135deg, #263d59 0%, #29374b 48%, #345275 100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interactive-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgb(16 24 40 / 0.1);
+    border-color: #bfdbfe;
+  }
+}
