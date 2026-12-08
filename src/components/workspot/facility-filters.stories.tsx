@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import { fn } from "storybook/test";
+import { amenities, areas } from "@/lib/facilities";
 import { FacilityFilters } from "./facility-filters";
 
 const meta = {
@@ -21,11 +22,15 @@ const meta = {
     ),
   ],
   args: {
+    areas,
+    amenities,
     selectedAreas: [],
     selectedAmenities: [],
+    priceType: null,
     maxPrice: null,
     onAreasChange: fn(),
     onAmenitiesChange: fn(),
+    onPriceTypeChange: fn(),
     onMaxPriceChange: fn(),
     onReset: fn(),
   },
@@ -40,6 +45,7 @@ export const Selected: Story = {
   args: {
     selectedAreas: ["渋谷区"],
     selectedAmenities: ["Wi-Fi", "電源"],
+    priceType: "時間制",
     maxPrice: 1500,
   },
 };

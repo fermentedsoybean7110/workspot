@@ -43,9 +43,27 @@ export const Tablet: Story = {
   },
 };
 
+export const Gallery: Story = {
+  args: {
+    facility: {
+      ...mockFacilities[0],
+      galleryImageUrls: [
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==",
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==",
+      ],
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const gallery = within(canvasElement).getByRole("region", { name: "施設画像" });
+    await expect(within(gallery).getAllByRole("img")).toHaveLength(2);
+  },
+};
+
 export const FavoriteSelected: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const saved = canvas.queryByRole("button", { name: "お気に入りに保存済み" });
+    if (saved) await userEvent.click(saved);
     await userEvent.click(canvas.getByRole("button", { name: "お気に入りに保存" }));
     await expect(canvas.getByRole("button", { name: "お気に入りに保存済み" })).toHaveAttribute("aria-pressed", "true");
   },

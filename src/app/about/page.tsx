@@ -1,18 +1,20 @@
 import { ArrowRight, Compass, Search, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/workspot/site-header";
+import { requireSession } from "@/lib/auth/session";
 
 /**
  * Workspotの概要と掲載情報を表示する。引数なし。
- * @returns {React.JSX.Element} サービス紹介画面。
+ * @returns {Promise<React.JSX.Element>} サービス紹介画面。
  */
-export default function AboutPage() {
+export default async function AboutPage() {
+  await requireSession("/about");
   return (
     <div className="min-h-screen bg-canvas">
       <SiteHeader />
       <main className="mx-auto max-w-[960px] px-5 pb-20 pt-12 lg:px-8 lg:pt-16">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.16em] text-brand-600">ABOUT WORKSPOT</p>
+          <p className="text-xs font-bold tracking-[0.16em] text-brand-text">ABOUT WORKSPOT</p>
           <h1 className="mt-3 text-4xl font-bold tracking-[-0.045em] text-ink-950">
             作業場所探しを、もっとシンプルに。
           </h1>
@@ -40,15 +42,14 @@ export default function AboutPage() {
           />
         </section>
 
-        <section className="mt-12 rounded-2xl border border-line bg-white p-7 shadow-card sm:p-9">
+        <section className="mt-12 rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-9">
           <h2 className="text-xl font-bold text-ink-950">掲載情報について</h2>
           <div className="mt-4 space-y-4 text-sm leading-7 text-ink-500">
             <p>
               掲載する施設情報はmicroCMSで管理し、料金や営業時間などは利用前に各施設の公式情報をご確認ください。
             </p>
             <p>
-              現在表示されている施設名、住所、画像はPhase 2のモックデータです。実データとCMS連携はPhase
-              3で実装します。
+              現在は連携確認用のテストデータを掲載しています。
             </p>
           </div>
         </section>
@@ -80,8 +81,8 @@ function Feature({
   description: string;
 }) {
   return (
-    <article className="rounded-2xl border border-line bg-white p-6 shadow-card">
-      <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-600">{icon}</span>
+    <article className="rounded-2xl border border-line bg-surface p-6 shadow-card">
+      <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-text">{icon}</span>
       <h2 className="mt-5 font-bold text-ink-950">{title}</h2>
       <p className="mt-2 text-sm leading-6 text-ink-500">{description}</p>
     </article>

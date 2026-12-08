@@ -36,7 +36,7 @@ export const Error: Story = {
   render: (args) => (
     <div>
       <Input {...args} />
-      <p id="keyword-error" className="mt-2 text-sm text-red-700">検索キーワードを確認してください。</p>
+      <p id="keyword-error" className="mt-2 text-sm text-danger">検索キーワードを確認してください。</p>
     </div>
   ),
   play: async ({ canvasElement }) => {
