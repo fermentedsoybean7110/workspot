@@ -8,8 +8,8 @@ type ButtonProps = ComponentProps<"button"> & {
 
 const buttonVariants = {
   primary: "rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700",
-  secondary: "flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-3.5 text-sm font-semibold text-ink-700 shadow-sm hover:bg-slate-50",
-  text: "flex items-center gap-1.5 text-xs font-semibold text-ink-500 hover:text-brand-600",
+  secondary: "flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-sm font-semibold text-ink-700 shadow-sm hover:bg-surface-muted",
+  text: "flex items-center gap-1.5 text-xs font-semibold text-ink-500 hover:text-brand-text",
 };
 
 /**
@@ -42,7 +42,7 @@ export function Input({ className = "", ...props }: InputProps) {
   return (
     <input
       {...props}
-      className={`h-13 w-full rounded-xl border border-line bg-white px-4 text-sm text-ink-950 shadow-card placeholder:text-slate-400 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ink-500 aria-invalid:border-red-600 ${className}`}
+      className={`h-13 w-full rounded-xl border border-line bg-surface px-4 text-sm text-ink-950 shadow-card placeholder:text-ink-500 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-ink-500 aria-invalid:border-red-600 ${className}`}
     />
   );
 }
@@ -59,7 +59,7 @@ export function Select({ className = "", ...props }: SelectProps) {
     <span className="relative inline-flex">
       <select
         {...props}
-        className={`peer h-10 appearance-none rounded-lg border border-line bg-white pl-3 pr-10 text-xs font-semibold text-ink-700 shadow-sm disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-60 forced-colors:appearance-auto ${className}`}
+        className={`peer h-10 appearance-none rounded-lg border border-line bg-surface pl-3 pr-10 text-xs font-semibold text-ink-700 shadow-sm disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60 forced-colors:appearance-auto ${className}`}
       />
       <ChevronDown
         aria-hidden="true"

@@ -40,6 +40,8 @@ export const Standard: Story = {
 export const FavoriteSelected: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const saved = canvas.queryByRole("button", { name: /お気に入りから削除/ });
+    if (saved) await userEvent.click(saved);
     await userEvent.click(canvas.getByRole("button", { name: /お気に入りに追加/ }));
     await expect(canvas.getByRole("button", { name: /お気に入りから削除/ })).toHaveAttribute("aria-pressed", "true");
   },

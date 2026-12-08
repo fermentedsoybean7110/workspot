@@ -2,8 +2,8 @@
 
 import { ArrowRight, Heart, MapPin } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import type { Facility } from "@/lib/facilities";
+import { useFavorite } from "@/lib/use-favorite";
 import { FacilityImage } from "./facility-image";
 
 type FacilityCardProps = {
@@ -16,31 +16,33 @@ type FacilityCardProps = {
  * @returns {React.JSX.Element} 施設カード。
  */
 export function FacilityCard({ facility }: FacilityCardProps) {
-  const [isFavorite, setIsFavorite] = useState(false);
+  const { isFavorite, disabled, error, toggle } = useFavorite(facility.id);
 
   return (
-    <article className="interactive-card group overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+    <article className="interactive-card group overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
       <div className="relative">
-        <FacilityImage className="aspect-[16/9]" label={facility.name} />
+        <FacilityImage className="aspect-[16/9]" label={facility.name} imageUrl={facility.imageUrl} />
         {facility.featured ? (
-          <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-brand-700 shadow-sm">
+          <span className="absolute left-4 top-4 rounded-full bg-surface/95 px-3 py-1 text-[11px] font-semibold text-brand-text-strong shadow-sm">
             おすすめ
           </span>
         ) : null}
         <button
           type="button"
-          className={`absolute right-4 top-4 grid size-9 place-items-center rounded-full shadow-sm transition-colors ${
-            isFavorite ? "bg-brand-600 text-white" : "bg-white/95 text-ink-500 hover:text-brand-600"
+          className={`absolute right-4 top-4 grid size-9 place-items-center rounded-full shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+            isFavorite ? "bg-brand-600 text-white" : "bg-surface/95 text-ink-500 hover:text-brand-text"
           }`}
           aria-label={isFavorite ? `${facility.name}をお気に入りから削除` : `${facility.name}をお気に入りに追加`}
           aria-pressed={isFavorite}
-          onClick={() => setIsFavorite((current) => !current)}
+          disabled={disabled}
+          onClick={toggle}
         >
           <Heart aria-hidden="true" fill={isFavorite ? "currentColor" : "none"} size={17} />
         </button>
       </div>
 
       <div className="p-5">
+        {error ? <p role="alert" className="mb-3 text-xs text-danger">{error}</p> : null}
         <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-ink-500">
           <MapPin aria-hidden="true" size={13} />
           <span>{facility.area}</span>
@@ -52,7 +54,7 @@ export function FacilityCard({ facility }: FacilityCardProps) {
 
         <div className="mt-4 flex flex-wrap gap-1.5" aria-label="設備">
           {facility.amenities.slice(0, 4).map((amenity) => (
-            <span key={amenity} className="rounded-md bg-slate-50 px-2 py-1 text-[11px] font-medium text-ink-700">
+            <span key={amenity} className="rounded-md bg-surface-muted px-2 py-1 text-[11px] font-medium text-ink-700">
               {amenity}
             </span>
           ))}
@@ -65,7 +67,7 @@ export function FacilityCard({ facility }: FacilityCardProps) {
           </div>
           <Link
             href={`/spaces/${facility.slug}`}
-            className="flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+            className="flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:text-brand-text-strong"
           >
             詳細を見る
             <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-0.5" />
