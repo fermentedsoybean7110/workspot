@@ -4,6 +4,44 @@
 
 [システムアーキテクチャ](docs/system-architecture.md)
 
+## 技術スタック
+
+| 分野 | 技術 | 用途 |
+|---|---|---|
+| アプリケーション | Next.js（App Router）、React、TypeScript | 画面、ルーティング、サーバー処理 |
+| UI | Tailwind CSS、Lucide React | スタイリング、アイコン |
+| コンテンツ管理 | microCMS | 施設・エリア・設備などの管理とAPI配信 |
+| 認証 | jose、Vercel WAF | セッションの署名・検証、ログイン試行制限 |
+| データ検証 | Zod、sanitize-html | CMSデータの検証、HTMLの無害化 |
+| ホスティング | Vercel | アプリケーションのデプロイと配信 |
+| UI開発 | Storybook | UIコンポーネントの表示・状態確認 |
+| 品質確認 | Node.jsのテストランナー、ESLint、TypeScript | ユニットテスト、静的解析、型チェック |
+
+## フォルダ構成
+
+```text
+.
+├── .storybook/             Storybookの設定
+├── docs/                   システム構成、CMS API、UI/UX設計の資料
+├── src/
+│   ├── app/                App Routerのページ、レイアウト、API、全体のスタイル
+│   │   ├── about/          サービス紹介ページ
+│   │   ├── api/auth/       ログイン認証API
+│   │   ├── login/          ログインページ
+│   │   └── spaces/         施設一覧・施設詳細ページ
+│   ├── components/
+│   │   ├── ui/             ボタン、入力欄などの共通UI部品
+│   │   └── workspot/       施設カード、検索条件、画面などのUI部品
+│   ├── lib/
+│   │   ├── auth/           認証・セッション関連の処理
+│   │   └── ...             CMS取得・変換、検索、お気に入り、テーマなどの処理
+│   └── proxy.ts            未認証リクエストの制御
+└── tests/                  認証、CMS変換、検索、ブラウザー保存などのユニットテスト
+```
+
+Storybookのストーリーは、対象のUIコンポーネントと同じフォルダに配置しています。
+ルートには依存関係やスクリプトを定義する `package.json`、Next.js・TypeScript・ESLintなどの設定ファイルがあります。
+
 ## 開発
 
 ```bash
@@ -46,7 +84,40 @@ AUTH_SESSION_SECRET=セッション署名用シークレット
 アプリは `http://localhost:3000` で確認できます。ログインセッションの有効期間は8時間です。
 パスワードまたはシークレットを変更すると、既存のセッションは無効になります。
 
-### 公開前のログイン試行制限
+### 環境変数
+
+| 変数 | 用途 | 設定先 |
+|---|---|---|
+| `MICROCMS_SERVICE_DOMAIN` | microCMSのサービスID | ローカル、Production、必要に応じてPreview |
+| `MICROCMS_API_KEY` | microCMSの読み取り用APIキー | ローカル、Production、必要に応じてPreview |
+| `AUTH_PASSWORD` | ログイン用の共通パスワード | ローカル、Production、必要に応じてPreview |
+| `AUTH_SESSION_SECRET` | セッション署名用のシークレット | ローカル、Production、必要に応じてPreview |
+| `AUTH_RATE_LIMIT_CONFIRMED` | WAFの試行制限を確認した後に `true` を設定 | Production、ログインを有効にするPreview |
+
+ローカルは `.env.local`、Vercelはプロジェクトの **Settings → Environment Variables** で設定します。
+VercelではProductionとPreviewの設定対象をそれぞれ確認し、用途に応じて別の認証情報を使用してください。
+Previewでも認証APIは本番モードで動作するため、ログインを有効にする前にWAFの試行制限を設定・検証する必要があります。
+環境変数の値はGitやチャットに共有しないでください。
+
+## デプロイ
+
+1. `develop` の変更をPreviewで確認します。Preview URLにはVercel Authenticationによるログインが必要です。
+2. 公開する内容を確認し、`develop` をProduction Branchの `main` にマージします。
+3. Vercelの **Deployments** で本番デプロイの成功を確認し、本番サイトのログインと施設表示を確認します。
+
+Git連携によるデプロイでは、`main` がProduction、`develop` がPreviewの対象です。
+初回はVercel CLIから本番デプロイを行いました。CLIからのデプロイはGitブランチの内容と異なる場合があります。
+Vercelの環境変数を変更した場合は、対象環境の新しいデプロイまたは **Deployments → Redeploy** で反映します。
+WAFの設定・検証手順は[公開前のログイン試行制限](#公開前のログイン試行制限)を参照してください。
+
+## 画像登録の目安
+
+施設画像は、アップロード前に長辺を1,600px程度に縮小し、JPEGやWebPで圧縮します。
+1枚あたり0.3 MB程度を目安に、詳細画面での画質を確認しながら調整してください。元画像は別に保管します。
+画像はmicroCMSからブラウザーへ直接配信されるため、非公開にすべき画像は登録しないでください。
+施設情報の更新にはキャッシュの再検証が必要なため、差し替え後すぐには反映されない場合があります。
+
+## 公開前のログイン試行制限
 
 ローカル環境には試行制限がないため、開発サーバーをインターネットに公開しないでください。
 公開環境では、Vercel FirewallのWAF Rate Limitingを
